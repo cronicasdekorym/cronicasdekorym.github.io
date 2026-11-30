@@ -8,6 +8,7 @@ const books = {
   origem: {
     title: 'A Origem',
     numeral: 'I',
+    cover: 'assets/livro-1.webp',
     chapters: [],
     loaded: false,
     intro: 'Antes de Korym existir, havia seis líderes, seis visões e um mesmo destino. Esta é a história de como diferentes povos, com suas próprias perdas, convicções e ambições, encontraram um caminho para construir uma aliança e um legado que atravessaria gerações.',
@@ -17,11 +18,22 @@ const books = {
   ascensao: {
     title: 'A Ascensão',
     numeral: 'II',
+    cover: 'assets/livro-2.webp',
     chapters: [],
     loaded: false,
     intro: 'A Fundação foi apenas o começo. Com o passar dos anos, Korym cresce, novas gerações assumem seu lugar e as escolhas dos fundadores continuam a moldar o destino de seus povos.',
     subtitle: 'Uma nova geração',
     description: 'Os herdeiros crescem em um mundo transformado pela união dos seis fundadores.'
+  },
+  voryar: {
+    title: 'A Era dos Voryar',
+    numeral: 'III',
+    cover: 'assets/livro-3.webp',
+    chapters: [],
+    loaded: false,
+    intro: 'Com o legado dos fundadores nas mãos de seus herdeiros, Korym enfrenta os desafios de preservar a paz, fortalecer seus territórios e proteger a memória de sua história.',
+    subtitle: 'O legado dos fundadores',
+    description: 'Acompanhe os acontecimentos de 47 a 99 FK, às vésperas do centenário da Fundação.'
   }
 };
 
@@ -56,16 +68,12 @@ function btn(label, path) {
 }
 
 function home() {
-  return `<section class="scene">
-    <div class="home-actions">
-      <button class="cover-link" data-go="origem">
-        <strong>A Origem</strong>
-        <small>Livro I · 35 capítulos</small>
-      </button>
-      <button class="cover-link" data-go="ascensao">
-        <strong>A Ascensão</strong>
-        <small>Livro II · 10 capítulos disponíveis</small>
-      </button>
+  return `<section class="scene" aria-label="Biblioteca de Kor’hal">
+    <div class="home-actions" aria-label="Livros disponíveis">
+      ${Object.entries(books).map(([key, b]) => `<button type="button" class="cover-link" data-go="${key}" aria-label="Abrir ${escapeHtml(b.title)}">
+        <img src="${b.cover}" alt="${escapeHtml(b.title)}" draggable="false">
+        <small>Livro ${b.numeral} · ${b.loaded ? (b.chapters.length ? b.chapters.length + ' capítulos' : 'Indisponível') : 'Carregando…'}</small>
+      </button>`).join('')}
     </div>
   </section>`;
 }
@@ -587,8 +595,8 @@ window.addEventListener('resize', () => {
 
 render();
 
-// Carregar os dois livros separadamente.
-for (const which of ['origem', 'ascensao']) {
+// Carregar todos os livros cadastrados.
+for (const which of Object.keys(books)) {
   fetch(which + '.json', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) {
