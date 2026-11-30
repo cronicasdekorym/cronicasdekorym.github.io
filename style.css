@@ -758,30 +758,34 @@ button {
   .cover-link img { height: clamp(100px, 24vh, 250px); }
   .cover-link small { font-size: .78rem; }
 }
-/* Redimensionamento das capas - Desktop */
+/* Ajuste das capas - Desktop */
 @media (min-width: 681px) {
     .scene .home-actions {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        width: 60% !important;
-        gap: 20px !important;
+        left: 55%;
+        bottom: 17%;
+        width: max-content;
+        max-width: none;
+        justify-content: center;
+        gap: 35px;
+        overflow: visible;
+        scroll-snap-type: none;
+        transform: translateX(-50%);
     }
 
     .scene .cover-link {
-        width: 180px !important;
-        min-width: 0 !important;
-        flex: 0 0 180px !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
+        flex: 0 0 180px;
+        width: 180px;
+        min-width: 0;
     }
 
     .scene .cover-link img {
-        width: 180px !important;
-        height: 150px !important;
-        max-width: 100% !important;
-        object-fit: contain !important;
+        width: 180px;
+        height: 150px;
+        object-fit: contain;
+    }
+
+    .scene .cover-link:first-child img {
+        transform: scale(0.82);
+        transform-origin: center bottom;
     }
 }
