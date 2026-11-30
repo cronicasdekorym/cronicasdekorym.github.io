@@ -761,7 +761,7 @@ button {
 /* Ajuste das capas - Desktop */
 @media (min-width: 681px) {
     .scene .home-actions {
-        left: 50% !important;
+        left: 40% !important;
         bottom: 17%;
         width: max-content;
         max-width: none;
