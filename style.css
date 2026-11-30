@@ -758,3 +758,30 @@ button {
   .cover-link img { height: clamp(100px, 24vh, 250px); }
   .cover-link small { font-size: .78rem; }
 }
+/* Redimensionamento das capas - Desktop */
+@media (min-width: 681px) {
+    .scene .home-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: 60% !important;
+        gap: 20px !important;
+    }
+
+    .scene .cover-link {
+        width: 180px !important;
+        min-width: 0 !important;
+        flex: 0 0 180px !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .scene .cover-link img {
+        width: 180px !important;
+        height: 150px !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+    }
+}
