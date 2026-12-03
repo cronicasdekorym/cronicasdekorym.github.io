@@ -50,6 +50,9 @@ const escapeHtml = s => String(s).replace(
   }[x])
 );
 
+let historicalRecords = [];
+let recordsLoaded = false;
+let recordsError = false;
 let currentReader = null;
 let resizeTimer;
 let goLastPage = false;
@@ -75,6 +78,13 @@ function home() {
         <small>Livro ${b.numeral} · ${b.loaded ? (b.chapters.length ? b.chapters.length + ' capítulos' : 'Indisponível') : 'Carregando…'}</small>
       </button>`).join('')}
     </div>
+
+    <button type="button"
+      class="records-hotspot"
+      data-go="records"
+      aria-label="Abrir Registros de Kor’hal">
+    </button>
+
   </section>`;
 }
 
@@ -151,28 +161,108 @@ function indexPage(which) {
 }
 
 function records() {
+  let content;
+
+  if (!recordsLoaded) {
+    content = '<p>Carregando registros…</p>';
+  } else if (recordsError) {
+    content = '<p>Registros temporariamente indisponíveis.</p>';
+  } else if (!historicalRecords.length) {
+    content = '<p>Nenhum registro disponível.</p>';
+  } else {
+    content = `
+      <h2>Livro I — A Origem</h2>
+      <ol class="index-list">
+        ${historicalRecords.map(c => `
+          <li>
+            <a href="#records/${chapterCode(c.n)}">
+              <b>${chapterCode(c.n)}</b>
+              <span>${escapeHtml(c.title)}</span>
+            </a>
+          </li>
+        `).join('')}
+      </ol>`;
+  }
+
   return `<section class="paper-stage">
     <div class="openbook">
       <article class="page">
         <h1>Registros de Kor’hal</h1>
-        <div class="ornament">✧</div>
+        <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
         <p class="intro-text">
-          Relatos complementares sobre personagens, territórios
-          e acontecimentos de Korym, sempre respeitando
-          os registros oficiais.
+          Além das crônicas preservadas nesta biblioteca,
+          encontram-se registros sobre os povos, territórios,
+          tradições e acontecimentos que moldaram a história
+          de Korym.
         </p>
-      </article>
-      <article class="page">
-        <h2>Em preparação</h2>
+
         <p class="intro-text">
-          Os primeiros registros serão publicados
-          após revisão do cânone.
+          Estes documentos complementam a leitura dos livros
+          e permitem conhecer mais profundamente o mundo
+          de seus personagens.
         </p>
+
         <div class="page-actions">
           ${btn('← Biblioteca', 'home')}
         </div>
       </article>
+
+      <article class="page">
+        ${content}
+      </article>
     </div>
+  </section>`;
+}
+
+function recordReader(n) {
+  if (!recordsLoaded || recordsError) {
+    return records();
+  }
+
+  const idx = historicalRecords.findIndex(
+    c => Number(c.n) === n
+  );
+
+  if (idx < 0) {
+    return records();
+  }
+
+  const c = historicalRecords[idx];
+  const previous = historicalRecords[idx - 1];
+  const next = historicalRecords[idx + 1];
+
+  return `<section class="reader-stage">
+    <article class="reading record-reading">
+
+      <div class="mini" style="text-align:center">
+        REGISTROS DE KOR’HAL
+      </div>
+
+      <h1>${chapterCode(c.n)} — ${escapeHtml(c.title)}</h1>
+
+      <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
+      <div class="record-content">
+        ${c.html}
+      </div>
+
+      <div class="chapter-nav">
+        ${previous
+          ? btn('← Registro anterior', 'records/' + chapterCode(previous.n))
+          : btn('← Registros', 'records')}
+
+        ${next
+          ? btn('Próximo registro →', 'records/' + chapterCode(next.n))
+          : btn('Voltar aos registros', 'records')}
+      </div>
+
+      <div class="page-actions">
+        ${btn('Índice dos registros', 'records')}
+        ${btn('Biblioteca', 'home')}
+      </div>
+
+    </article>
   </section>`;
 }
 
@@ -503,6 +593,8 @@ function render() {
     app.innerHTML = indexPage(parts[1]);
   } else if (p === 'records') {
     app.innerHTML = records();
+  } else if (parts[0] === 'records' && parts.length === 2) {
+    app.innerHTML = recordReader(Number(parts[1]));
   } else if (parts[0] === 'capitulo' && parts.length === 2) {
     target = ['origem', Number(parts[1])];
     app.innerHTML = reader(...target);
@@ -620,6 +712,33 @@ for (const which of Object.keys(books)) {
       render();
     });
 }
+// Carregar registros históricos.
+fetch('complemento.json', { cache: 'no-cache' })
+  .then(r => {
+    if (!r.ok) {
+      throw Error('Registros indisponíveis');
+    }
+
+    return r.json();
+  })
+  .then(data => {
+    if (!Array.isArray(data)) {
+      throw Error('Formato inválido dos registros');
+    }
+
+    historicalRecords = data;
+  })
+  .catch(error => {
+    console.error(error);
+    recordsError = true;
+  })
+  .finally(() => {
+    recordsLoaded = true;
+
+    if (/^#records(?:\/|$)/.test(location.hash)) {
+      render();
+    }
+  });
 
 // Contador de visitas.
 if (VISITOR_COUNTER_URL) {
