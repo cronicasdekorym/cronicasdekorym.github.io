@@ -819,3 +819,17 @@ button {
   /* A imagem móvel é diferente; manter acesso pelo rodapé até conferir a posição. */
   .records-hotspot { display: none; }
 }
+
+/* Cinco posições na mesa, com a última reservada ao Livro V. */
+@media (min-width: 681px) {
+  .scene .home-actions {
+    left: 40% !important;
+    width: 76%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 35px);
+    padding-inline: 5px;
+  }
+  .scene .cover-link { width: 100%; min-width: 0; }
+  .scene .cover-link img { width: 100%; height: clamp(90px, 17vh, 150px); }
+}

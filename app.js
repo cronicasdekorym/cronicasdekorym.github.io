@@ -34,6 +34,16 @@ const books = {
     intro: 'Com o legado dos fundadores nas mãos de seus herdeiros, Korym enfrenta os desafios de preservar a paz, fortalecer seus territórios e proteger a memória de sua história.',
     subtitle: 'O legado dos fundadores',
     description: 'Acompanhe os acontecimentos de 47 a 99 FK, às vésperas do centenário da Fundação.'
+  },
+  koryn: {
+    title: 'O Primeiro Koryn',
+    numeral: 'IV',
+    cover: 'assets/livro-4.webp',
+    chapters: [],
+    loaded: false,
+    intro: 'Um século após a Fundação, Korym enfrenta novos desafios. A defesa de suas fronteiras e a convivência entre seus povos exigem novas formas de cooperação e governo.',
+    subtitle: 'Uma nova ordem política',
+    description: 'Acompanhe os acontecimentos de 100 a 130 FK.'
   }
 };
 
