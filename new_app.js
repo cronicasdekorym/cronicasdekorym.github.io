@@ -1560,3 +1560,246 @@ archiveSearch.addEventListener('keydown', event => {
     }
 
 });
+/* ========================================
+   MAPAS DE KORYM
+======================================== */
+
+const mapsToggle = document.getElementById('maps-toggle');
+const mapsOptions = document.getElementById('maps-options');
+const mapViewer = document.getElementById('map-viewer');
+
+const korymMaps = {
+
+    caos: {
+        title: 'Era do Caos',
+        file: 'assets/mapa-era-do-caos.webp'
+    },
+
+    fundacao: {
+        title: '1 a 135 FK',
+        file: 'assets/mapa-1-fk.webp'
+    },
+
+    atual: {
+        title: '136 a 180 FK',
+        file: 'assets/mapa-136-fk.webp'
+    }
+
+};
+
+
+/* ABRIR E FECHAR MENU */
+
+mapsToggle.addEventListener('click', () => {
+
+    const opening = mapsOptions.hidden;
+
+    mapsOptions.hidden = !opening;
+
+    mapsToggle.setAttribute(
+        'aria-expanded',
+        String(opening)
+    );
+
+    if (!opening) {
+        closeKorymMap();
+    }
+
+});
+
+
+/* SELECIONAR MAPA */
+
+mapsOptions.querySelectorAll('[data-map]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        openKorymMap(button.dataset.map);
+
+    });
+
+});
+
+
+/* EXIBIR MAPA NO PAINEL */
+
+function openKorymMap(mapId) {
+
+    const map = korymMaps[mapId];
+
+    if (!map) return;
+
+    closeArchiveSearch();
+
+    expandArchivePanel();
+
+    mapsOptions.querySelectorAll('[data-map]').forEach(button => {
+
+        button.classList.toggle(
+            'active',
+            button.dataset.map === mapId
+        );
+
+    });
+
+    mapViewer.hidden = false;
+    mapViewer.replaceChildren();
+
+    const title = document.createElement('h3');
+
+    title.textContent = map.title;
+
+    const image = document.createElement('img');
+
+    image.src = map.file;
+    image.alt = `Mapa de Korym — ${map.title}`;
+    image.tabIndex = 0;
+
+    image.addEventListener('click', () => {
+        enlargeKorymMap(map);
+    });
+
+    image.addEventListener('keydown', event => {
+
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            enlargeKorymMap(map);
+        }
+
+    });
+
+    const caption = document.createElement('p');
+
+    caption.className = 'map-caption';
+    caption.textContent = 'Clique no mapa para ampliar.';
+
+    const controls = document.createElement('div');
+
+    controls.className = 'archive-controls';
+
+    const close = document.createElement('button');
+
+    close.textContent = 'Fechar mapa ×';
+
+    close.addEventListener('click', closeKorymMap);
+
+    controls.appendChild(close);
+
+    mapViewer.append(title, image, caption, controls);
+
+}
+
+
+/* FECHAR MAPA */
+
+function closeKorymMap() {
+
+    mapViewer.hidden = true;
+    mapViewer.replaceChildren();
+
+    mapsOptions.querySelectorAll('[data-map]').forEach(button => {
+
+        button.classList.remove('active');
+
+    });
+
+    if (!archiveSearch.value.trim()) {
+
+        archiveWorkspace.classList.remove('archive-mode');
+
+    }
+
+}
+
+
+/* AMPLIAR MAPA EM TELA CHEIA */
+
+function enlargeKorymMap(map) {
+
+    const previousFocus = document.activeElement;
+
+    const overlay = document.createElement('div');
+
+    overlay.className = 'map-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', map.title);
+
+    const image = document.createElement('img');
+
+    image.src = map.file;
+    image.alt = `Mapa de Korym — ${map.title}`;
+
+    const close = document.createElement('button');
+
+    close.className = 'map-overlay-close';
+    close.textContent = 'Fechar ×';
+
+    function closeOverlay() {
+
+        overlay.remove();
+
+        document.removeEventListener(
+            'keydown',
+            handleEscape
+        );
+
+        previousFocus?.focus();
+
+    }
+
+    function handleEscape(event) {
+
+        if (event.key === 'Escape') {
+            closeOverlay();
+        }
+
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            close.focus();
+        }
+
+    }
+
+    close.addEventListener('click', closeOverlay);
+
+    overlay.addEventListener('click', event => {
+
+        if (event.target === overlay) {
+            closeOverlay();
+        }
+
+    });
+
+    document.addEventListener(
+        'keydown',
+        handleEscape
+    );
+
+    overlay.append(image, close);
+
+    document.body.appendChild(overlay);
+
+    close.focus();
+
+}
+
+
+/* INTEGRACAO COM A BUSCA DOS ARQUIVOS */
+
+archiveSearch.addEventListener('input', () => {
+
+    if (archiveSearch.value.trim()) {
+
+        closeKorymMap();
+
+        mapsOptions.hidden = true;
+
+        mapsToggle.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+    }
+
+});

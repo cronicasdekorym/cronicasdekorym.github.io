@@ -7,7 +7,7 @@
 
     <title>As Crônicas de Korym</title>
 
-    <link rel="stylesheet" href="new_style.css?v=18">
+    <link rel="stylesheet" href="new_style.css?v=19">
 </head>
 
 <body>
@@ -39,6 +39,33 @@
 
         <!-- PAINEL 4: CONTEXTO -->
         <aside id="context">
+            <div id="maps-section">
+
+    <button id="maps-toggle" type="button"
+            aria-expanded="false"
+            aria-controls="maps-options">
+        Mapas de Korym
+    </button>
+
+    <div id="maps-options" hidden>
+
+        <button type="button" data-map="caos">
+            Era do Caos
+        </button>
+
+        <button type="button" data-map="fundacao">
+            1 a 135 FK
+        </button>
+
+        <button type="button" data-map="atual">
+            136 a 180 FK
+        </button>
+
+    </div>
+
+    <div id="map-viewer" hidden></div>
+
+</div>
             <h2>Arquivos de Kor’hal</h2>
 
             <div class="info-search">
@@ -66,7 +93,7 @@
     <span>Visitas: <strong id="visitCount">—</strong></span>
 </footer>
 
-<script src="new_app.js?v=11"></script>
+<script src="new_app.js?v=12"></script>
 
 </body>
 </html>
