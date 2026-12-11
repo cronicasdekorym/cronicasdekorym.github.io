@@ -14,14 +14,30 @@ body {
 
 /* PAINEL 1 - CABECALHO */
 
+/* PAINEL 1 - CABECALHO */
+
 #header {
-    background: #351b18;
+    background: linear-gradient(#351b18, #1b100e);
     border-bottom: 1px solid #a77a42;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 5px 30px;
 }
 
+#header h1 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 36px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.header-logo {
+    width: 60px;
+    height: 65px;
+    object-fit: contain;
+}
 /* AREA CENTRAL */
 
 #workspace {
@@ -61,10 +77,23 @@ body {
 
 /* PAINEL 5 - RODAPE */
 
+/* PAINEL 5 - RODAPE */
+
 #footer {
-    background: #351b18;
+    background: linear-gradient(#351b18, #1b100e);
     border-top: 1px solid #a77a42;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 13px;
+}
+
+#footer a {
+    color: #e9c17d;
+    text-decoration: none;
+}
+
+#footer a:hover {
+    text-decoration: underline;
 }
