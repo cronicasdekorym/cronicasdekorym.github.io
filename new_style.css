@@ -631,3 +631,98 @@ body {
     max-width: 100%;
     height: auto;
 }
+/* ========================================
+   BUSCA GLOBAL DA BIBLIOTECA
+======================================== */
+
+.archive-section-title {
+    font-size: 17px;
+    color: #e9c17d;
+    text-align: left;
+    margin: 25px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #a77a42;
+}
+
+.archive-book-group {
+    margin-bottom: 10px;
+    border: 1px solid rgba(167, 122, 66, 0.4);
+    border-radius: 5px;
+    background: #351f17;
+    text-align: left;
+}
+
+.archive-book-group summary {
+    padding: 14px 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #e9c17d;
+    cursor: pointer;
+}
+
+.archive-book-group summary:hover {
+    background: #5c3926;
+}
+
+.archive-book-group[open] summary {
+    border-bottom: 1px solid rgba(167, 122, 66, 0.4);
+}
+
+.archive-book-count {
+    display: block;
+    font-size: 12px;
+    color: #bfa17a;
+    margin-top: 5px;
+}
+
+.archive-book-scenes {
+    padding: 10px;
+}
+
+.archive-scene-source {
+    font-size: 13px;
+    color: #bfa17a;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.archive-excerpt {
+    background: #1b100e;
+    border-left: 3px solid #a77a42;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #d6d6d6;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.archive-excerpt p {
+    margin: 0;
+}
+
+.archive-excerpt mark,
+.archive-document mark {
+    background: #d4af77;
+    color: #241610;
+    border-radius: 2px;
+    padding: 1px 2px;
+}
+
+.archive-excerpt-label {
+    display: block;
+    font-size: 11px;
+    color: #bfa17a;
+    margin-bottom: 10px;
+}
+
+.archive-spoiler-notice {
+    font-size: 12px;
+    color: #bfa17a;
+    line-height: 1.5;
+    text-align: left;
+    margin: 15px 0;
+}

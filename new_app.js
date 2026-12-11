@@ -833,7 +833,7 @@ window.addEventListener('resize', () => {
 
 restoreNavigation();
 /* ========================================
-   ARQUIVOS DE KOR'HAL
+   ARQUIVOS DE KOR'HAL - BUSCA GLOBAL
 ======================================== */
 
 const archiveWorkspace = document.getElementById('workspace');
@@ -863,7 +863,75 @@ function normalizeArchiveText(text) {
 
 
 /* ========================================
-   CARREGAMENTO DOS REGISTROS
+   PREPARACAO DOS REGISTROS E CENAS
+======================================== */
+
+function prepareArchiveRecord(record, bookId = null) {
+
+    const holder = document.createElement('div');
+    holder.innerHTML = record.html;
+
+    holder.querySelectorAll('br').forEach(br => {
+        br.replaceWith('\n');
+    });
+
+    const first = holder.firstElementChild;
+
+    let meta = holder.querySelector('.meta, .mini');
+
+    if (!meta && first && first.tagName === 'P') {
+
+        if (
+            first.querySelector('strong, b, em, i') &&
+            /\bFK\b/i.test(first.textContent)
+        ) {
+            meta = first;
+        }
+    }
+
+    const period = meta
+        ? meta.textContent.trim().split('\n')[0]
+        : 'Período não informado';
+
+    const paragraphs = Array.from(
+        holder.querySelectorAll(
+            'p, h3, h4, blockquote, li, tr'
+        )
+    )
+        .filter(element => element !== meta)
+        .map(element => {
+
+            const copy = element.cloneNode(true);
+
+            copy.querySelectorAll('td, th').forEach(cell => {
+                cell.append(' ');
+            });
+
+            return copy.textContent.trim();
+        })
+        .filter(Boolean);
+
+    const searchText = normalizeArchiveText(
+        [
+            record.title,
+            period,
+            ...paragraphs
+        ].join(' ')
+    );
+
+    return {
+        ...record,
+        bookId,
+        period,
+        paragraphs,
+        searchText,
+        type: bookId ? 'scene' : 'record'
+    };
+}
+
+
+/* ========================================
+   CARREGAMENTO DAS SEIS FONTES
 ======================================== */
 
 async function loadArchiveRecords() {
@@ -873,55 +941,25 @@ async function loadArchiveRecords() {
 
     archiveLoading = (async () => {
 
-        const response = await fetch('complemento.json');
+        const sources = await Promise.all([
 
-        if (!response.ok) {
-            throw new Error('Erro ao carregar os arquivos');
-        }
+            carregarLivro('complemento.json')
+                .then(records => records.map(record =>
+                    prepareArchiveRecord(record)
+                )),
 
-        const data = await response.json();
+            ...Object.keys(books).map(async bookId => {
 
-        if (!Array.isArray(data)) {
-            throw new Error('Formato de registros inválido');
-        }
+                const chapters = await carregarCapitulos(bookId);
 
-        archiveRecords = data.map(record => {
+                return chapters.map(chapter =>
+                    prepareArchiveRecord(chapter, bookId)
+                );
+            })
 
-            const holder = document.createElement('div');
-            holder.innerHTML = record.html;
+        ]);
 
-            const meta = holder.querySelector('.meta');
-
-            let period = 'Período não informado';
-
-            if (meta) {
-                const copy = meta.cloneNode(true);
-
-                copy.querySelectorAll('br').forEach(br => {
-                    br.replaceWith('\n');
-                });
-
-                period = copy.textContent
-                    .split('\n')[0]
-                    .trim();
-            }
-
-            holder.querySelectorAll(
-                'p, h1, h2, h3, h4, li, br, td, th, div'
-            ).forEach(element => {
-                element.append(' ');
-            });
-
-            return {
-                ...record,
-                period,
-                searchText: normalizeArchiveText(
-                    record.title + ' ' + holder.textContent
-                )
-            };
-
-        });
-
+        archiveRecords = sources.flat();
         archiveLoaded = true;
 
         return archiveRecords;
@@ -937,7 +975,7 @@ async function loadArchiveRecords() {
 
 
 /* ========================================
-   EXPANSAO DO PAINEL
+   EXPANSAO E FECHAMENTO DO PAINEL
 ======================================== */
 
 function expandArchivePanel() {
@@ -990,7 +1028,99 @@ function createArchiveControls(showBack = false) {
 
 
 /* ========================================
-   PESQUISA NOS ARQUIVOS
+   TITULOS DAS SECOES
+======================================== */
+
+function createArchiveSection(title) {
+
+    const heading = document.createElement('h3');
+
+    heading.className = 'archive-section-title';
+    heading.textContent = title;
+
+    return heading;
+}
+
+
+/* ========================================
+   BOTOES DOS RESULTADOS
+======================================== */
+
+function createArchiveResult(record) {
+
+    const button = document.createElement('button');
+
+    button.className = 'archive-result';
+
+    const title = document.createElement('span');
+
+    title.className = 'archive-result-title';
+
+    title.textContent = record.type === 'scene'
+        ? `${chapterCode(record.n)} — ${record.title}`
+        : record.title;
+
+    const date = document.createElement('span');
+
+    date.className = 'archive-result-date';
+    date.textContent = record.period;
+
+    button.append(title, date);
+
+    button.addEventListener('click', () => {
+
+        if (record.type === 'scene') {
+            openArchiveScene(record);
+        } else {
+            openArchiveRecord(record);
+        }
+
+    });
+
+    return button;
+}
+
+
+/* ========================================
+   AGRUPAMENTO POR LIVRO
+======================================== */
+
+function createArchiveBookGroup(bookId, scenes) {
+
+    const group = document.createElement('details');
+
+    group.className = 'archive-book-group';
+
+    const summary = document.createElement('summary');
+
+    summary.textContent = books[bookId].title;
+
+    const count = document.createElement('span');
+
+    count.className = 'archive-book-count';
+
+    count.textContent = scenes.length === 1
+        ? '1 cena encontrada'
+        : `${scenes.length} cenas encontradas`;
+
+    summary.appendChild(count);
+
+    const container = document.createElement('div');
+
+    container.className = 'archive-book-scenes';
+
+    scenes.forEach(scene => {
+        container.appendChild(createArchiveResult(scene));
+    });
+
+    group.append(summary, container);
+
+    return group;
+}
+
+
+/* ========================================
+   PESQUISA GLOBAL
 ======================================== */
 
 async function searchArchives() {
@@ -1015,7 +1145,7 @@ async function searchArchives() {
     const loading = document.createElement('p');
 
     loading.className = 'archive-empty';
-    loading.textContent = 'Consultando os arquivos...';
+    loading.textContent = 'Consultando a Biblioteca...';
 
     archiveResults.appendChild(loading);
 
@@ -1033,6 +1163,14 @@ async function searchArchives() {
             )
         );
 
+        const historical = results.filter(record =>
+            record.type === 'record'
+        );
+
+        const scenes = results.filter(record =>
+            record.type === 'scene'
+        );
+
         archiveResults.replaceChildren(
             createArchiveControls()
         );
@@ -1042,9 +1180,9 @@ async function searchArchives() {
         count.className = 'archive-result-count';
 
         count.textContent =
-            results.length === 1
-                ? '1 registro encontrado'
-                : `${results.length} registros encontrados`;
+            `${results.length} resultado(s) — ` +
+            `${historical.length} registro(s) e ` +
+            `${scenes.length} cena(s)`;
 
         archiveResults.appendChild(count);
 
@@ -1053,38 +1191,72 @@ async function searchArchives() {
             const empty = document.createElement('p');
 
             empty.className = 'archive-empty';
+
             empty.textContent =
-                'Nenhum registro corresponde à pesquisa.';
+                'Nenhum resultado corresponde à pesquisa.';
 
             archiveResults.appendChild(empty);
 
             return;
         }
 
-        results.forEach(record => {
 
-            const button = document.createElement('button');
-            button.className = 'archive-result';
+        /* REGISTROS HISTORICOS */
 
-            const title = document.createElement('span');
+        if (historical.length) {
 
-            title.className = 'archive-result-title';
-            title.textContent = record.title;
+            archiveResults.appendChild(
+                createArchiveSection('Registros históricos')
+            );
 
-            const date = document.createElement('span');
+            historical.forEach(record => {
 
-            date.className = 'archive-result-date';
-            date.textContent = record.period;
+                archiveResults.appendChild(
+                    createArchiveResult(record)
+                );
 
-            button.append(title, date);
-
-            button.addEventListener('click', () => {
-                openArchiveRecord(record);
             });
+        }
 
-            archiveResults.appendChild(button);
 
-        });
+        /* OCORRENCIAS NOS LIVROS */
+
+        if (scenes.length) {
+
+            archiveResults.appendChild(
+                createArchiveSection('Ocorrências nos livros')
+            );
+
+            const warning = document.createElement('p');
+
+            warning.className = 'archive-spoiler-notice';
+
+            warning.textContent =
+                'Atenção: consultar livros ou cenas posteriores ' +
+                'à sua leitura pode revelar acontecimentos futuros.';
+
+            archiveResults.appendChild(warning);
+
+            Object.keys(books).forEach(bookId => {
+
+                const bookScenes = scenes.filter(scene =>
+                    scene.bookId === bookId
+                );
+
+                if (bookScenes.length) {
+
+                    archiveResults.appendChild(
+                        createArchiveBookGroup(
+                            bookId,
+                            bookScenes
+                        )
+                    );
+                }
+
+            });
+        }
+
+        archivePanel.scrollTop = 0;
 
     } catch (error) {
 
@@ -1099,8 +1271,9 @@ async function searchArchives() {
         const message = document.createElement('p');
 
         message.className = 'archive-empty';
+
         message.textContent =
-            'Não foi possível consultar os arquivos.';
+            'Não foi possível consultar todas as fontes da Biblioteca.';
 
         archiveResults.appendChild(message);
     }
@@ -1108,7 +1281,213 @@ async function searchArchives() {
 
 
 /* ========================================
-   ABERTURA DOS REGISTROS
+   DESTAQUE DOS TERMOS PESQUISADOS
+======================================== */
+
+function highlightArchiveText(text, query) {
+
+    const fragment = document.createDocumentFragment();
+
+    const terms = normalizeArchiveText(query)
+        .split(' ')
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length);
+
+    if (!terms.length) {
+
+        fragment.append(document.createTextNode(text));
+
+        return fragment;
+    }
+
+    let normalized = '';
+    const positions = [];
+
+    let offset = 0;
+
+    for (const character of text) {
+
+        const converted = character
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[’‘`´]/g, "'")
+            .toLowerCase();
+
+        for (const unit of converted.split('')) {
+
+            normalized += unit;
+
+            positions.push({
+                start: offset,
+                end: offset + character.length
+            });
+        }
+
+        offset += character.length;
+    }
+
+    let cursor = 0;
+    let originalCursor = 0;
+
+    while (cursor < normalized.length) {
+
+        let nextIndex = -1;
+        let nextTerm = '';
+
+        terms.forEach(term => {
+
+            const index = normalized.indexOf(term, cursor);
+
+            if (
+                index !== -1 &&
+                (nextIndex === -1 || index < nextIndex)
+            ) {
+                nextIndex = index;
+                nextTerm = term;
+            }
+
+        });
+
+        if (nextIndex === -1) break;
+
+        const start = positions[nextIndex].start;
+
+        const end = positions[
+            nextIndex + nextTerm.length - 1
+        ].end;
+
+        fragment.append(
+            document.createTextNode(
+                text.slice(originalCursor, start)
+            )
+        );
+
+        const mark = document.createElement('mark');
+
+        mark.textContent = text.slice(start, end);
+
+        fragment.appendChild(mark);
+
+        originalCursor = end;
+        cursor = nextIndex + nextTerm.length;
+    }
+
+    fragment.append(
+        document.createTextNode(
+            text.slice(originalCursor)
+        )
+    );
+
+    return fragment;
+}
+
+
+/* ========================================
+   ABERTURA DOS TRECHOS DAS CENAS
+======================================== */
+
+function openArchiveScene(record) {
+
+    archiveRequest++;
+
+    expandArchivePanel();
+
+    archiveResults.replaceChildren(
+        createArchiveControls(true)
+    );
+
+    const article = document.createElement('article');
+
+    article.className = 'archive-document';
+
+    const title = document.createElement('h3');
+
+    title.className = 'archive-title';
+
+    title.textContent =
+        `${chapterCode(record.n)} — ${record.title}`;
+
+    const source = document.createElement('p');
+
+    source.className = 'archive-scene-source';
+
+    source.textContent =
+        `${books[record.bookId].title} — ${record.period}`;
+
+    article.append(title, source);
+
+    const query = archiveSearch.value;
+
+    const terms = normalizeArchiveText(query)
+        .split(' ')
+        .filter(Boolean);
+
+    const excerpts = record.paragraphs.filter(paragraph => {
+
+        const normalized = normalizeArchiveText(paragraph);
+
+        return terms.some(term =>
+            normalized.includes(term)
+        );
+
+    });
+
+    const count = document.createElement('p');
+
+    count.className = 'archive-result-count';
+
+    count.textContent = excerpts.length === 1
+        ? '1 trecho encontrado'
+        : `${excerpts.length} trechos encontrados`;
+
+    article.appendChild(count);
+
+    if (!excerpts.length) {
+
+        const message = document.createElement('p');
+
+        message.className = 'archive-empty';
+
+        message.textContent =
+            'O termo pesquisado aparece no título ou no período da cena.';
+
+        article.appendChild(message);
+    }
+
+    excerpts.forEach((paragraph, index) => {
+
+        const excerpt = document.createElement('div');
+
+        excerpt.className = 'archive-excerpt';
+
+        const label = document.createElement('span');
+
+        label.className = 'archive-excerpt-label';
+
+        label.textContent = `Trecho ${index + 1}`;
+
+        const text = document.createElement('p');
+
+        text.style.whiteSpace = 'pre-line';
+
+        text.appendChild(
+            highlightArchiveText(paragraph, query)
+        );
+
+        excerpt.append(label, text);
+
+        article.appendChild(excerpt);
+
+    });
+
+    archiveResults.appendChild(article);
+
+    archivePanel.scrollTop = 0;
+}
+
+
+/* ========================================
+   ABERTURA DOS REGISTROS HISTORICOS
 ======================================== */
 
 function openArchiveRecord(record) {
@@ -1121,24 +1500,48 @@ function openArchiveRecord(record) {
         createArchiveControls(true)
     );
 
-    const documentPanel = document.createElement('article');
+    const article = document.createElement('article');
 
-    documentPanel.className = 'archive-document';
+    article.className = 'archive-document';
 
     const title = document.createElement('h3');
 
     title.className = 'archive-title';
     title.textContent = record.title;
 
-    documentPanel.appendChild(title);
+    article.appendChild(title);
 
     const content = document.createElement('div');
 
     content.innerHTML = record.html;
 
-    documentPanel.appendChild(content);
+    const walker = document.createTreeWalker(
+        content,
+        NodeFilter.SHOW_TEXT
+    );
 
-    archiveResults.appendChild(documentPanel);
+    const textNodes = [];
+
+    while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+    }
+
+    textNodes.forEach(node => {
+
+        if (!node.textContent.trim()) return;
+
+        node.replaceWith(
+            highlightArchiveText(
+                node.textContent,
+                archiveSearch.value
+            )
+        );
+
+    });
+
+    article.appendChild(content);
+
+    archiveResults.appendChild(article);
 
     archivePanel.scrollTop = 0;
 }
