@@ -150,3 +150,21 @@ window.addEventListener(
 );
 
 restoreNavigation();
+
+/* CARREGAMENTO DOS LIVROS */
+
+async function carregarLivro(arquivo) {
+    const resposta = await fetch(arquivo);
+
+    if (!resposta.ok) {
+        throw new Error("Erro ao carregar o livro");
+    }
+
+    return await resposta.json();
+}
+
+/* TESTE TEMPORÁRIO */
+
+carregarLivro("origem.json")
+    .then(dados => console.log(dados))
+    .catch(erro => console.error(erro));
