@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 80px 1fr 40px;
+    background: #170e0b;
+    color: #e9c17d;
+    font-family: Georgia, serif;
+}
+
+/* PAINEL 1 - CABECALHO */
+
+#header {
+    background: #351b18;
+    border-bottom: 1px solid #a77a42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* AREA CENTRAL */
+
+#workspace {
+    display: grid;
+    grid-template-columns: 15% 80% 5%;
+    min-height: 0;
+}
+
+/* PAINEL 2 - LIVROS */
+
+#books {
+    background: #241610;
+    border-right: 1px solid #a77a42;
+    overflow: auto;
+    padding: 10px;
+    text-align: center;
+}
+
+/* PAINEL 3 - LEITURA */
+
+#reader {
+    background: #43271c;
+    overflow: auto;
+    padding: 10px;
+    text-align: center;
+}
+
+/* PAINEL 4 - CONTEXTO */
+
+#context {
+    background: #241610;
+    border-left: 1px solid #a77a42;
+    overflow: auto;
+    padding: 10px;
+    text-align: center;
+}
+
+/* PAINEL 5 - RODAPE */
+
+#footer {
+    background: #351b18;
+    border-top: 1px solid #a77a42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

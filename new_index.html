@@ -1,63 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+
     <title>As Crônicas de Korym</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            height: 100dvh;
-            display: grid;
-            grid-template-rows: 80px 1fr 40px;
-            background: #170e0b;
-            color: #e9c17d;
-            font-family: Georgia, serif;
-        }
-
-        header, footer {
-            background: #351b18;
-            border: 1px solid #a77a42;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #workspace {
-            display: grid;
-            grid-template-columns: 15% 80% 5%;
-            min-height: 0;
-        }
-
-        #books {
-            background: #241610;
-            border-right: 1px solid #a77a42;
-            overflow: auto;
-        }
-
-        #reader {
-            background: #43271c;
-            overflow: auto;
-        }
-
-        #context {
-            background: #241610;
-            border-left: 1px solid #a77a42;
-            overflow: auto;
-        }
-
-        .placeholder {
-            padding: 15px;
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="new_style.css?v=1">
 </head>
 
 <body>
@@ -71,17 +21,17 @@
 
         <!-- PAINEL 2: LIVROS -->
         <aside id="books">
-            <div class="placeholder">Livros</div>
+            Livros
         </aside>
 
         <!-- PAINEL 3: LEITURA -->
         <main id="reader">
-            <div class="placeholder">Painel central</div>
+            Painel central
         </main>
 
         <!-- PAINEL 4: CONTEXTO -->
         <aside id="context">
-            <div class="placeholder">4</div>
+            4
         </aside>
 
     </div>
