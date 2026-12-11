@@ -1,14 +1,133 @@
-/* CONTADOR DE VISITAS */
+/* ========================================
+   CONTADOR DE VISITAS
+======================================== */
 
-fetch(
-    'https://abacus.jasoncameron.dev/hit/biblioteca-korym/visitas',
-    { cache: 'no-store' }
-)
-.then(response => response.json())
-.then(data => {
-    if (Number.isFinite(Number(data.value))) {
-        document.getElementById('visitCount').textContent =
-            Number(data.value).toLocaleString('pt-BR');
+async function updateVisitCount() {
+    const baseURL = 'https://abacus.jasoncameron.dev';
+    const counter = 'biblioteca-korym/visitas-v2';
+    const storageKey = 'korym-last-visit-v2';
+
+    const now = Date.now();
+    const lastVisit = Number(
+        localStorage.getItem(storageKey) || 0
+    );
+
+    const interval = 24 * 60 * 60 * 1000;
+    const newVisit = now - lastVisit >= interval;
+
+    const action = newVisit ? 'hit' : 'get';
+
+    try {
+        const response = await fetch(
+            `${baseURL}/${action}/${counter}`,
+            { cache: 'no-store' }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (Number.isFinite(Number(data.value))) {
+            document.getElementById('visitCount').textContent =
+                Number(data.value).toLocaleString('pt-BR');
+
+            if (newVisit) {
+                localStorage.setItem(storageKey, String(now));
+            }
+        }
+    } catch (error) {
+        console.warn('Contador indisponível:', error);
     }
-})
-.catch(() => {});
+}
+
+updateVisitCount();
+
+
+/* ========================================
+   CATALOGO DE LIVROS
+======================================== */
+
+const books = {
+    origem: {
+        title: 'A Origem',
+        file: 'origem.json'
+    },
+    ascensao: {
+        title: 'A Ascensão',
+        file: 'ascensao.json'
+    },
+    voryar: {
+        title: 'A Era dos Voryar',
+        file: 'voryar.json'
+    },
+    koryn: {
+        title: 'O Primeiro Koryn',
+        file: 'koryn.json'
+    },
+    retorno: {
+        title: 'O Retorno do Norte',
+        file: 'retorno.json'
+    }
+};
+
+
+/* ========================================
+   SELECAO DE LIVROS
+======================================== */
+
+const reader = document.getElementById('reader');
+
+function selectBook(bookId, updateURL = true) {
+    const book = books[bookId];
+
+    if (!book) return;
+
+    if (updateURL) {
+        const url = new URL(window.location.href);
+
+        url.searchParams.set('livro', bookId);
+        url.searchParams.delete('capitulo');
+
+        history.pushState({}, '', url);
+    }
+
+    reader.style.backgroundImage = 'none';
+
+    reader.innerHTML = `
+        <h2>${book.title}</h2>
+    `;
+}
+
+document.querySelectorAll('#books [data-book]')
+    .forEach(cover => {
+        cover.addEventListener('click', () => {
+            selectBook(cover.dataset.book);
+        });
+    });
+
+
+/* ========================================
+   NAVEGACAO PELA URL
+======================================== */
+
+function restoreNavigation() {
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const bookId = params.get('livro');
+
+    if (bookId && books[bookId]) {
+        selectBook(bookId, false);
+    } else {
+        reader.innerHTML = '';
+        reader.style.backgroundImage = '';
+    }
+}
+
+window.addEventListener(
+    'popstate',
+    restoreNavigation
+);
+
+restoreNavigation();
