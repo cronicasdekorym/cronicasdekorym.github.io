@@ -114,7 +114,7 @@ document.getElementById('back-button')
         history.pushState({}, '', url);
         restoreNavigation();
     });
-    
+    mostrarIndice(bookId); 
 }
 
 document.querySelectorAll('#books [data-book]')
@@ -163,8 +163,34 @@ async function carregarLivro(arquivo) {
     return await resposta.json();
 }
 
-/* TESTE TEMPORÁRIO */
+async function mostrarIndice(bookId) {
+    const book = books[bookId];
 
-carregarLivro("origem.json")
-    .then(dados => console.log(dados))
-    .catch(erro => console.error(erro));
+    try {
+        const dados = await carregarLivro(book.file);
+
+        const capitulos = Array.isArray(dados)
+            ? dados
+            : dados.chapters;
+
+        if (!Array.isArray(capitulos)) {
+            throw new Error("Estrutura de capítulos não reconhecida");
+        }
+
+        if (new URLSearchParams(window.location.search)
+            .get('livro') !== bookId) return;
+
+        reader.insertAdjacentHTML('beforeend', `
+            <div class="chapter-index">
+                ${capitulos.map(capitulo => `
+                    <div class="chapter-item">
+                        ${String(capitulo.n).padStart(3, '0')}
+                        — ${capitulo.title}
+                    </div>
+                `).join('')}
+            </div>
+        `);
+    } catch (erro) {
+        console.error(erro);
+    }
+}
