@@ -183,13 +183,65 @@ async function mostrarIndice(bookId) {
         reader.insertAdjacentHTML('beforeend', `
             <div class="chapter-index">
                 ${capitulos.map(capitulo => `
-                    <div class="chapter-item">
+                    <div class="chapter-item"
+                        onclick="abrirCena('${bookId}', ${capitulo.n})">
                         ${String(capitulo.n).padStart(3, '0')}
                         — ${capitulo.title}
                     </div>
                 `).join('')}
             </div>
         `);
+    } catch (erro) {
+        console.error(erro);
+    }
+}
+/* ABERTURA DAS CENAS */
+
+async function abrirCena(bookId, numero) {
+    const book = books[bookId];
+
+    try {
+        const dados = await carregarLivro(book.file);
+        const capitulos = Array.isArray(dados)
+            ? dados
+            : dados.chapters;
+
+        const cena = capitulos.find(
+            item => Number(item.n) === Number(numero)
+        );
+
+        if (!cena) return;
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('livro', bookId);
+        url.searchParams.set(
+            'capitulo',
+            String(numero).padStart(3, '0')
+        );
+
+        history.pushState({}, '', url);
+
+        reader.innerHTML = `
+            <div class="reader-heading">
+                <button id="back-button"
+                    onclick="selectBook('${bookId}')">
+                    &#8592;
+                </button>
+                <h2>${book.title}</h2>
+            </div>
+
+            <article class="chapter-content">
+                <h3>
+                    ${String(numero).padStart(3, '0')}
+                    — ${cena.title}
+                </h3>
+
+                ${cena.html}
+            </article>
+        `;
+
+        reader.scrollTop = 0;
+
     } catch (erro) {
         console.error(erro);
     }
