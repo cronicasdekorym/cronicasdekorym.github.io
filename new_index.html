@@ -1,77 +1,271 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- SEO -->
+
+    <title>As Crônicas de Korym | Saga de Fantasia Medieval</title>
+
+    <meta name="description"
+        content="Conheça As Crônicas de Korym, uma saga literária de fantasia medieval em cinco livros. Explore gerações de personagens, alianças, conflitos, povos e territórios. Leia gratuitamente na Biblioteca de Kor’hal.">
+
     <meta name="robots" content="noindex">
 
-    <title>As Crônicas de Korym</title>
+    <meta name="theme-color" content="#170e0b">
+
+    <link rel="canonical"
+        href="https://cronicasdekorym.github.io/">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="pt_BR">
+
+    <meta property="og:site_name"
+        content="As Crônicas de Korym">
+
+    <meta property="og:title"
+        content="As Crônicas de Korym — Biblioteca de Kor’hal">
+
+    <meta property="og:description"
+        content="Cinco livros. Gerações de personagens. Uma civilização construída pela união de seis povos. Descubra a história de Korym e leia gratuitamente a saga completa.">
+
+    <meta property="og:url"
+        content="https://cronicasdekorym.github.io/">
+
+    <meta property="og:image"
+        content="https://cronicasdekorym.github.io/assets/biblioteca-desktop.webp">
+
+    <meta property="og:image:alt"
+        content="Biblioteca de Kor’hal — As Crônicas de Korym">
+
+    <!-- COMPARTILHAMENTO -->
+
+    <meta name="twitter:card"
+        content="summary_large_image">
+
+    <meta name="twitter:title"
+        content="As Crônicas de Korym">
+
+    <meta name="twitter:description"
+        content="Uma saga de fantasia medieval em cinco livros. Leia gratuitamente na Biblioteca de Kor’hal.">
+
+    <meta name="twitter:image"
+        content="https://cronicasdekorym.github.io/assets/biblioteca-desktop.webp">
+
+    <!-- DADOS ESTRUTURADOS -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWorkSeries",
+        "@id": "https://cronicasdekorym.github.io/#cronicas",
+        "name": "As Crônicas de Korym",
+        "url": "https://cronicasdekorym.github.io/",
+        "description": "Saga literária de fantasia medieval que acompanha a formação e a evolução de uma civilização ao longo de gerações, explorando alianças, famílias, conflitos, política e a construção de uma identidade coletiva.",
+        "inLanguage": "pt-BR",
+        "genre": [
+            "Fantasia medieval",
+            "Ficção política",
+            "Saga geracional"
+        ],
+        "image": "https://cronicasdekorym.github.io/assets/biblioteca-desktop.webp",
+        "isAccessibleForFree": true,
+        "sameAs": [
+            "https://www.instagram.com/cronicasdekorym/"
+        ],
+        "hasPart": [
+            {
+                "@type": "Book",
+                "name": "As Crônicas de Korym — A Origem",
+                "position": 1,
+                "inLanguage": "pt-BR",
+                "image": "https://cronicasdekorym.github.io/assets/livro-1.webp",
+                "isAccessibleForFree": true
+            },
+            {
+                "@type": "Book",
+                "name": "As Crônicas de Korym — A Ascensão",
+                "position": 2,
+                "inLanguage": "pt-BR",
+                "image": "https://cronicasdekorym.github.io/assets/livro-2.webp",
+                "isAccessibleForFree": true
+            },
+            {
+                "@type": "Book",
+                "name": "As Crônicas de Korym — A Era dos Voryar",
+                "position": 3,
+                "inLanguage": "pt-BR",
+                "image": "https://cronicasdekorym.github.io/assets/livro-3.webp",
+                "isAccessibleForFree": true
+            },
+            {
+                "@type": "Book",
+                "name": "As Crônicas de Korym — O Primeiro Koryn",
+                "position": 4,
+                "inLanguage": "pt-BR",
+                "image": "https://cronicasdekorym.github.io/assets/livro-4.webp",
+                "isAccessibleForFree": true
+            },
+            {
+                "@type": "Book",
+                "name": "As Crônicas de Korym — O Retorno do Norte",
+                "position": 5,
+                "inLanguage": "pt-BR",
+                "image": "https://cronicasdekorym.github.io/assets/livro-5.webp",
+                "isAccessibleForFree": true
+            }
+        ]
+    }
+    </script>
 
     <link rel="stylesheet" href="new_style.css?v=19">
+
 </head>
 
 <body>
 
     <!-- PAINEL 1: CABECALHO -->
+
     <header id="header">
-        <img src="assets/logo.webp" class="header-logo"
+
+        <img src="assets/logo.webp"
+            class="header-logo"
             alt="As Crônicas de Korym">
+
         <h1>As Crônicas de Korym</h1>
+
     </header>
 
     <div id="workspace">
 
         <!-- PAINEL 2: LIVROS -->
-        <aside id="books">
-            <img src="assets/livro-1.webp" alt="A Origem" data-book="origem">
 
-            <img src="assets/livro-2.webp" alt="A Ascensão" data-book="ascensao">
+        <aside id="books" aria-label="Livros da saga">
 
-            <img src="assets/livro-3.webp" alt="A Era dos Voryar" data-book="voryar">
+            <img src="assets/livro-1.webp"
+                alt="A Origem"
+                data-book="origem">
 
-            <img src="assets/livro-4.webp" alt="O Primeiro Koryn" data-book="koryn">
+            <img src="assets/livro-2.webp"
+                alt="A Ascensão"
+                data-book="ascensao">
 
-            <img src="assets/livro-5.webp" alt="O Retorno do Norte" data-book="retorno">
+            <img src="assets/livro-3.webp"
+                alt="A Era dos Voryar"
+                data-book="voryar">
+
+            <img src="assets/livro-4.webp"
+                alt="O Primeiro Koryn"
+                data-book="koryn">
+
+            <img src="assets/livro-5.webp"
+                alt="O Retorno do Norte"
+                data-book="retorno">
+
         </aside>
 
         <!-- PAINEL 3: LEITURA -->
-        <main id="reader"></main>
+
+        <main id="reader">
+
+            <article>
+
+                <h2>Biblioteca de Kor’hal</h2>
+
+                <p>
+                    As Crônicas de Korym é uma saga literária
+                    de fantasia medieval que acompanha a formação
+                    e a evolução de uma civilização ao longo
+                    de gerações.
+                </p>
+
+                <p>
+                    Em um mundo dividido por povos, territórios
+                    e interesses distintos, seis líderes iniciam
+                    uma jornada que transformará para sempre
+                    o destino de suas terras.
+                </p>
+
+                <p>
+                    Mais do que uma história de guerras e conquistas,
+                    Korym explora a construção de uma sociedade,
+                    suas alianças, famílias, tradições, instituições
+                    e os desafios de preservar a união através
+                    das gerações.
+                </p>
+
+                <h2>Os cinco livros</h2>
+
+                <ol>
+                    <li>A Origem</li>
+                    <li>A Ascensão</li>
+                    <li>A Era dos Voryar</li>
+                    <li>O Primeiro Koryn</li>
+                    <li>O Retorno do Norte</li>
+                </ol>
+
+                <p>
+                    Leia gratuitamente a saga completa,
+                    composta por 175 cenas, e explore os mapas
+                    históricos e os registros da Biblioteca
+                    de Kor’hal.
+                </p>
+
+            </article>
+
+        </main>
 
         <!-- PAINEL 4: CONTEXTO -->
-        <aside id="context">
+
+        <aside id="context"
+            aria-label="Mapas e arquivos históricos">
+
             <div id="maps-section">
 
-    <button id="maps-toggle" type="button"
-            aria-expanded="false"
-            aria-controls="maps-options">
-        Mapas de Korym
-    </button>
+                <button id="maps-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="maps-options">
 
-    <div id="maps-options" hidden>
+                    Mapas de Korym
 
-        <button type="button" data-map="caos">
-            Era do Caos
-        </button>
+                </button>
 
-        <button type="button" data-map="fundacao">
-            1 a 135 FK
-        </button>
+                <div id="maps-options" hidden>
 
-        <button type="button" data-map="atual">
-            136 a 180 FK
-        </button>
+                    <button type="button" data-map="caos">
+                        Era do Caos
+                    </button>
 
-    </div>
+                    <button type="button" data-map="fundacao">
+                        1 a 135 FK
+                    </button>
 
-    <div id="map-viewer" hidden></div>
+                    <button type="button" data-map="atual">
+                        136 a 180 FK
+                    </button>
 
-</div>
+                </div>
+
+                <div id="map-viewer" hidden></div>
+
+            </div>
+
             <h2>Arquivos de Kor’hal</h2>
 
             <div class="info-search">
-                <input type="search" id="archive-search"
+
+                <input type="search"
+                    id="archive-search"
                     placeholder="Buscar nos arquivos..."
                     aria-label="Buscar nos arquivos">
+
             </div>
 
             <p class="spoiler-warning">
@@ -79,21 +273,31 @@
             </p>
 
             <div id="search-results"></div>
+
         </aside>
 
     </div>
 
     <!-- PAINEL 5: RODAPE -->
+
     <footer id="footer">
-    <a href="https://www.instagram.com/cronicasdekorym/"
-       target="_blank" rel="noopener noreferrer">
-        Instagram | @cronicasdekorym
-    </a>
 
-    <span>Visitas: <strong id="visitCount">—</strong></span>
-</footer>
+        <a href="https://www.instagram.com/cronicasdekorym/"
+            target="_blank"
+            rel="noopener noreferrer">
 
-<script src="new_app.js?v=12"></script>
+            Instagram | @cronicasdekorym
+
+        </a>
+
+        <span>
+            Visitas: <strong id="visitCount">—</strong>
+        </span>
+
+    </footer>
+
+    <script src="new_app.js?v=12"></script>
 
 </body>
+
 </html>
