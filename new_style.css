@@ -75,7 +75,7 @@ body {
 /* PAINEL 3 - LEITURA */
 
 #reader {
-    background: #43271c;
+    background: #43271c url('assets/biblioteca-desktop.webp') center / cover no-repeat;
     overflow: auto;
     padding: 10px;
     text-align: center;
