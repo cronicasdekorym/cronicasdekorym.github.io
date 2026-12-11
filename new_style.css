@@ -50,7 +50,6 @@ body {
     grid-template-columns: 15% 70% 15%;
     min-height: 0;
 }
-}
 
 /* PAINEL 2 - LIVROS */
 
@@ -84,12 +83,43 @@ body {
 
 /* PAINEL 4 - CONTEXTO */
 
-#context {
+#info {
     background: #241610;
     border-left: 1px solid #a77a42;
+    padding: 12px;
     overflow: auto;
-    padding: 10px;
+    min-width: 0;
+    color: #e8d5b5;
+}
+
+#info h2 {
+    font-size: 18px;
+    color: #d4af77;
     text-align: center;
+    margin: 0 0 15px;
+}
+
+.info-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #1b100e;
+    border: 1px solid #a77a42;
+    border-radius: 5px;
+    color: #e8d5b5;
+    font-size: 13px;
+}
+
+.spoiler-warning {
+    font-size: 11px;
+    color: #bfa17a;
+    text-align: center;
+    margin: 10px 0;
+}
+
+#search-results {
+    margin-top: 15px;
+    font-size: 13px;
 }
 
 /* PAINEL 5 - RODAPE */

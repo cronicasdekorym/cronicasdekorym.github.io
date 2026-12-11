@@ -7,7 +7,7 @@
 
     <title>As Crônicas de Korym</title>
 
-    <link rel="stylesheet" href="new_style.css?v=11">
+    <link rel="stylesheet" href="new_style.css?v=12">
 </head>
 
 <body>
@@ -35,7 +35,19 @@
 
         <!-- PAINEL 4: CONTEXTO -->
         <aside id="context">
-            4
+            <h2>Arquivos de Kor’hal</h2>
+
+            <div class="info-search">
+                <input type="search" id="archive-search"
+                    placeholder="Buscar nos arquivos..."
+                    aria-label="Buscar nos arquivos">
+            </div>
+
+            <p class="spoiler-warning">
+                Atenção: os registros podem conter spoilers.
+            </p>
+
+            <div id="search-results"></div>
         </aside>
 
     </div>
