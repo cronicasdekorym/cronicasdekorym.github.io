@@ -19,7 +19,7 @@ body {
 #header {
     position: relative;
     background-image: url('assets/header.webp');
-    background-size: cover;
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
     border-bottom: 1px solid #a77a42;
