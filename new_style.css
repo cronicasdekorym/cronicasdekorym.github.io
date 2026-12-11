@@ -176,3 +176,19 @@ body {
     background: #241610;
     color: #fff0cc;
 }
+/* ALINHAMENTO DOS ARQUIVOS */
+
+#context {
+    padding: 15px;
+    min-width: 0;
+    text-align: center;
+}
+
+#context h2 {
+    text-align: center;
+    margin: 0 0 15px;
+}
+
+.info-search {
+    width: 100%;
+}
