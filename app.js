@@ -44,6 +44,16 @@ const books = {
     intro: 'Um século após a Fundação, Korym enfrenta novos desafios. A defesa de suas fronteiras e a convivência entre seus povos exigem novas formas de cooperação e governo.',
     subtitle: 'Uma nova ordem política',
     description: 'Acompanhe os acontecimentos de 100 a 130 FK.'
+  },
+  retorno: {
+    title: 'O Retorno do Norte',
+    numeral: 'V',
+    cover: 'assets/livro-5.webp',
+    chapters: [],
+    loaded: false,
+    intro: 'Gerações de prosperidade transformaram Korym, mas nem todos os povos encontraram seu lugar nessa história. Enquanto novas lideranças assumem as responsabilidades de seus antepassados, antigas escolhas voltam a desafiar o futuro da civilização construída pelos seis fundadores.',
+    subtitle: 'O destino de Korym',
+    description: 'Acompanhe os acontecimentos de 130 a 180 FK, no último livro de As Crônicas de Korym.'
   }
 };
 

@@ -823,8 +823,8 @@ button {
 /* Cinco posições na mesa, com a última reservada ao Livro V. */
 @media (min-width: 681px) {
   .scene .home-actions {
-    left: 60% !important;
-    width: 76%;
+    left: 50% !important;
+    width: 78%;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(8px, 2vw, 35px);
