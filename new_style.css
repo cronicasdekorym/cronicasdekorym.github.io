@@ -19,10 +19,13 @@ body {
 #header {
     position: relative;
     background-image: url('assets/header.webp');
-    background-size: contain;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border-bottom: 1px solid #a77a42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #header h1 {
@@ -35,8 +38,9 @@ body {
 }
 
 .header-logo {
-    width: 60px;
-    height: 65px;
+    width: auto;
+    height: 160px;
+    max-width: 90%;
     object-fit: contain;
 }
 /* AREA CENTRAL */
