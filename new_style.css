@@ -47,8 +47,9 @@ body {
 
 #workspace {
     display: grid;
-    grid-template-columns: 15% 80% 5%;
+    grid-template-columns: 15% 70% 15%;
     min-height: 0;
+}
 }
 
 /* PAINEL 2 - LIVROS */
