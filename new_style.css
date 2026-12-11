@@ -456,3 +456,178 @@ body {
         font-size: 12px;
     }
 }
+/* ========================================
+   MODO DE CONSULTA AOS ARQUIVOS
+======================================== */
+
+#workspace.archive-mode {
+    grid-template-columns: 0% 70% 30%;
+}
+
+#workspace.archive-mode #books {
+    visibility: hidden;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+}
+
+
+/* ========================================
+   RESULTADOS DA PESQUISA
+======================================== */
+
+.archive-result-count {
+    font-size: 12px;
+    color: #bfa17a;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.archive-result {
+    display: block;
+    width: 100%;
+    background: #351f17;
+    border: 1px solid rgba(167, 122, 66, 0.4);
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 8px;
+    color: #e8d5b5;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.archive-result:hover {
+    background: #5c3926;
+    border-color: #a77a42;
+}
+
+.archive-result-title {
+    display: block;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #e9c17d;
+}
+
+.archive-result-date {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #bfa17a;
+}
+
+.archive-empty {
+    padding: 15px 5px;
+    color: #bfa17a;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   CONTROLES DOS ARQUIVOS
+======================================== */
+
+.archive-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.archive-controls button {
+    background: #351f17;
+    border: 1px solid #a77a42;
+    border-radius: 5px;
+    padding: 8px 12px;
+    color: #e9c17d;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.archive-controls button:hover {
+    background: #5c3926;
+}
+
+
+/* ========================================
+   LEITURA DOS REGISTROS HISTORICOS
+======================================== */
+
+.archive-document {
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #d6d6d6;
+    overflow-wrap: break-word;
+}
+
+.archive-document h3.archive-title {
+    font-size: 22px;
+    line-height: 1.3;
+    color: #e9c17d;
+    text-align: center;
+    margin: 20px 0 15px;
+}
+
+.archive-document .meta {
+    font-size: 12px;
+    font-style: italic;
+    color: #bfa17a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.archive-document h3 {
+    font-size: 17px;
+    color: #e9c17d;
+    margin: 25px 0 10px;
+}
+
+.archive-document p {
+    margin: 0 0 15px;
+}
+
+.archive-document hr {
+    border: none;
+    border-top: 1px solid rgba(167, 122, 66, 0.4);
+    margin: 25px 0;
+}
+
+.archive-document ul,
+.archive-document ol {
+    padding-left: 22px;
+}
+
+.archive-document li {
+    margin-bottom: 5px;
+}
+
+
+/* TABELAS DOS REGISTROS */
+
+.archive-document table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.archive-document th,
+.archive-document td {
+    padding: 8px;
+    border: 1px solid rgba(167, 122, 66, 0.4);
+    text-align: left;
+}
+
+.archive-document th {
+    background: #351f17;
+    color: #e9c17d;
+}
+
+.archive-document img {
+    max-width: 100%;
+    height: auto;
+}

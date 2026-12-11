@@ -832,3 +832,328 @@ window.addEventListener('resize', () => {
 ======================================== */
 
 restoreNavigation();
+/* ========================================
+   ARQUIVOS DE KOR'HAL
+======================================== */
+
+const archiveWorkspace = document.getElementById('workspace');
+const archivePanel = document.getElementById('context');
+const archiveSearch = document.getElementById('archive-search');
+const archiveResults = document.getElementById('search-results');
+
+let archiveRecords = [];
+let archiveLoaded = false;
+let archiveLoading = null;
+let archiveRequest = 0;
+
+
+/* ========================================
+   NORMALIZACAO DA PESQUISA
+======================================== */
+
+function normalizeArchiveText(text) {
+    return String(text || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’‘`´]/g, "'")
+        .replace(/\s+/g, ' ')
+        .toLowerCase()
+        .trim();
+}
+
+
+/* ========================================
+   CARREGAMENTO DOS REGISTROS
+======================================== */
+
+async function loadArchiveRecords() {
+
+    if (archiveLoaded) return archiveRecords;
+    if (archiveLoading) return archiveLoading;
+
+    archiveLoading = (async () => {
+
+        const response = await fetch('complemento.json');
+
+        if (!response.ok) {
+            throw new Error('Erro ao carregar os arquivos');
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error('Formato de registros inválido');
+        }
+
+        archiveRecords = data.map(record => {
+
+            const holder = document.createElement('div');
+            holder.innerHTML = record.html;
+
+            const meta = holder.querySelector('.meta');
+
+            let period = 'Período não informado';
+
+            if (meta) {
+                const copy = meta.cloneNode(true);
+
+                copy.querySelectorAll('br').forEach(br => {
+                    br.replaceWith('\n');
+                });
+
+                period = copy.textContent
+                    .split('\n')[0]
+                    .trim();
+            }
+
+            holder.querySelectorAll(
+                'p, h1, h2, h3, h4, li, br, td, th, div'
+            ).forEach(element => {
+                element.append(' ');
+            });
+
+            return {
+                ...record,
+                period,
+                searchText: normalizeArchiveText(
+                    record.title + ' ' + holder.textContent
+                )
+            };
+
+        });
+
+        archiveLoaded = true;
+
+        return archiveRecords;
+
+    })();
+
+    try {
+        return await archiveLoading;
+    } finally {
+        archiveLoading = null;
+    }
+}
+
+
+/* ========================================
+   EXPANSAO DO PAINEL
+======================================== */
+
+function expandArchivePanel() {
+    archiveWorkspace.classList.add('archive-mode');
+}
+
+function closeArchiveSearch() {
+
+    archiveRequest++;
+
+    archiveWorkspace.classList.remove('archive-mode');
+
+    archiveSearch.value = '';
+    archiveResults.innerHTML = '';
+
+    archivePanel.scrollTop = 0;
+
+    archiveSearch.blur();
+}
+
+
+/* ========================================
+   CONTROLES DA CONSULTA
+======================================== */
+
+function createArchiveControls(showBack = false) {
+
+    const controls = document.createElement('div');
+    controls.className = 'archive-controls';
+
+    if (showBack) {
+
+        const back = document.createElement('button');
+
+        back.textContent = '← Resultados';
+        back.addEventListener('click', searchArchives);
+
+        controls.appendChild(back);
+    }
+
+    const close = document.createElement('button');
+
+    close.textContent = 'Fechar consulta ×';
+    close.addEventListener('click', closeArchiveSearch);
+
+    controls.appendChild(close);
+
+    return controls;
+}
+
+
+/* ========================================
+   PESQUISA NOS ARQUIVOS
+======================================== */
+
+async function searchArchives() {
+
+    const request = ++archiveRequest;
+
+    const query = normalizeArchiveText(
+        archiveSearch.value
+    );
+
+    if (!query) {
+        closeArchiveSearch();
+        return;
+    }
+
+    expandArchivePanel();
+
+    archiveResults.replaceChildren(
+        createArchiveControls()
+    );
+
+    const loading = document.createElement('p');
+
+    loading.className = 'archive-empty';
+    loading.textContent = 'Consultando os arquivos...';
+
+    archiveResults.appendChild(loading);
+
+    try {
+
+        const records = await loadArchiveRecords();
+
+        if (request !== archiveRequest) return;
+
+        const terms = query.split(' ');
+
+        const results = records.filter(record =>
+            terms.every(term =>
+                record.searchText.includes(term)
+            )
+        );
+
+        archiveResults.replaceChildren(
+            createArchiveControls()
+        );
+
+        const count = document.createElement('p');
+
+        count.className = 'archive-result-count';
+
+        count.textContent =
+            results.length === 1
+                ? '1 registro encontrado'
+                : `${results.length} registros encontrados`;
+
+        archiveResults.appendChild(count);
+
+        if (!results.length) {
+
+            const empty = document.createElement('p');
+
+            empty.className = 'archive-empty';
+            empty.textContent =
+                'Nenhum registro corresponde à pesquisa.';
+
+            archiveResults.appendChild(empty);
+
+            return;
+        }
+
+        results.forEach(record => {
+
+            const button = document.createElement('button');
+            button.className = 'archive-result';
+
+            const title = document.createElement('span');
+
+            title.className = 'archive-result-title';
+            title.textContent = record.title;
+
+            const date = document.createElement('span');
+
+            date.className = 'archive-result-date';
+            date.textContent = record.period;
+
+            button.append(title, date);
+
+            button.addEventListener('click', () => {
+                openArchiveRecord(record);
+            });
+
+            archiveResults.appendChild(button);
+
+        });
+
+    } catch (error) {
+
+        if (request !== archiveRequest) return;
+
+        console.error(error);
+
+        archiveResults.replaceChildren(
+            createArchiveControls()
+        );
+
+        const message = document.createElement('p');
+
+        message.className = 'archive-empty';
+        message.textContent =
+            'Não foi possível consultar os arquivos.';
+
+        archiveResults.appendChild(message);
+    }
+}
+
+
+/* ========================================
+   ABERTURA DOS REGISTROS
+======================================== */
+
+function openArchiveRecord(record) {
+
+    archiveRequest++;
+
+    expandArchivePanel();
+
+    archiveResults.replaceChildren(
+        createArchiveControls(true)
+    );
+
+    const documentPanel = document.createElement('article');
+
+    documentPanel.className = 'archive-document';
+
+    const title = document.createElement('h3');
+
+    title.className = 'archive-title';
+    title.textContent = record.title;
+
+    documentPanel.appendChild(title);
+
+    const content = document.createElement('div');
+
+    content.innerHTML = record.html;
+
+    documentPanel.appendChild(content);
+
+    archiveResults.appendChild(documentPanel);
+
+    archivePanel.scrollTop = 0;
+}
+
+
+/* ========================================
+   EVENTOS DOS ARQUIVOS
+======================================== */
+
+archiveSearch.addEventListener('input', searchArchives);
+
+archiveSearch.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+        closeArchiveSearch();
+    }
+
+});
