@@ -355,18 +355,17 @@ async function abrirCena(
 
         const blocks = makeBlocks(cena.html);
 
-        // Separa a data e o local da narrativa.
+        // Reconhece os formatos de metadados dos livros.
         const first = blocks[0];
 
-        if (
-            first &&
-            first.tagName === 'P' &&
-            first.querySelector('strong, b') &&
-            /\bFK\b/i.test(first.textContent)
-        ) {
+        if (first && (
+            first.matches('.meta, .mini') ||
+            (first.tagName === 'P' &&
+                first.querySelector('strong, b, em, i') &&
+                /\bFK\b/i.test(first.textContent))
+        )) {
             document.getElementById('scene-date').textContent =
                 first.textContent.trim();
-
             blocks.shift();
         }
 
@@ -430,34 +429,24 @@ function makeBlocks(html) {
 
     const blocks = [];
 
-    for (const node of Array.from(holder.childNodes)) {
-
+    function collect(node) {
         if (node.nodeType === 3) {
             const text = node.textContent.trim();
-
             if (text) {
                 const p = document.createElement('p');
                 p.textContent = text;
                 blocks.push(p);
             }
-
         } else if (node.nodeType === 1) {
-
-            if (
-                node.tagName === 'DIV' &&
-                node.classList.contains('chapter-body')
-            ) {
-                blocks.push(
-                    ...Array.from(node.children)
-                        .map(x => x.cloneNode(true))
-                );
-
+            if (node.matches('div.story, div.chapter-body')) {
+                Array.from(node.childNodes).forEach(collect);
             } else {
                 blocks.push(node.cloneNode(true));
             }
         }
     }
 
+    Array.from(holder.childNodes).forEach(collect);
     return blocks;
 }
 
