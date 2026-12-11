@@ -833,3 +833,17 @@ button {
   .scene .cover-link { width: 100%; min-width: 0; }
   .scene .cover-link img { width: 100%; height: clamp(90px, 17vh, 150px); }
 }
+/* Alinhamento definitivo dos cinco livros */
+@media (min-width: 681px) {
+  .scene .home-actions {
+    left: 53% !important;
+    width: 66%;
+    bottom: 17%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .scene .cover-link:first-child img {
+    transform: none;
+  }
+}
