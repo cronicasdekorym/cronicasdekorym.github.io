@@ -124,7 +124,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="new_style.css?v=19">
+    <link rel="stylesheet" href="new_style.css?v=20">
 
 </head>
 
@@ -141,7 +141,31 @@
         <h1>As Crônicas de Korym</h1>
 
     </header>
+    <!-- NAVEGACAO MOBILE -->
 
+<nav id="mobile-nav" hidden aria-label="Navegação mobile">
+
+    <button id="mobile-books-toggle"
+        type="button"
+        aria-controls="books"
+        aria-expanded="false">
+
+        Livros
+
+    </button>
+
+    <button id="mobile-context-toggle"
+        type="button"
+        aria-controls="context"
+        aria-expanded="false">
+
+        Mapas e Arquivos
+
+    </button>
+
+</nav>
+
+<div id="mobile-backdrop" hidden></div>
     <div id="workspace">
 
         <!-- PAINEL 2: LIVROS -->
@@ -296,7 +320,7 @@
 
     </footer>
 
-    <script src="new_app.js?v=12"></script>
+    <script src="new_app.js?v=13"></script>
 
 </body>
 

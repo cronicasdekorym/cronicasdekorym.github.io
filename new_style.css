@@ -835,3 +835,219 @@ body {
 #maps-section [hidden] {
     display: none !important;
 }
+/* ========================================
+   NAVEGACAO MOBILE
+======================================== */
+
+#mobile-nav,
+#mobile-backdrop {
+    display: none;
+}
+
+
+/* ========================================
+   LAYOUT RESPONSIVO
+======================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        height: 100dvh;
+        grid-template-rows: 100px 46px minmax(0, 1fr) 32px;
+        overflow: hidden;
+    }
+
+    /* CABECALHO */
+
+    #header {
+        padding: 5px;
+        gap: 4px;
+    }
+
+    #header .header-logo {
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+    }
+
+    #header h1 {
+        font-size: 21px;
+        margin: 0;
+    }
+
+
+    /* MENU MOBILE */
+
+    #mobile-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 12px;
+        background: #241610;
+        border-bottom: 1px solid #a77a42;
+    }
+
+    #mobile-nav button {
+        flex: 1;
+        padding: 8px;
+        background: #351f17;
+        border: 1px solid #a77a42;
+        border-radius: 5px;
+        color: #e9c17d;
+        font-family: inherit;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    #mobile-nav button[aria-expanded="true"] {
+        background: #5c3926;
+    }
+
+
+    /* AREA PRINCIPAL */
+
+    #workspace,
+    #workspace.archive-mode {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        min-width: 0;
+        position: relative;
+    }
+
+    #reader {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+
+
+    /* FUNDO DOS MENUS */
+
+    #mobile-backdrop:not([hidden]) {
+        display: block;
+        position: fixed;
+        inset: 146px 0 32px;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 90;
+    }
+
+
+    /* PAINEIS RETRATEIS */
+
+    #books,
+    #context,
+    #workspace.archive-mode #books {
+        position: fixed;
+        top: 146px;
+        bottom: 32px;
+        width: min(85vw, 360px);
+        box-sizing: border-box;
+        overflow-y: auto;
+        visibility: hidden;
+        z-index: 100;
+        transition: transform 0.25s ease,
+                    visibility 0.25s;
+    }
+
+
+    /* PAINEL DOS LIVROS */
+
+    #books,
+    #workspace.archive-mode #books {
+        left: 0;
+        transform: translateX(-100%);
+        background: #241610;
+        border-right: 1px solid #a77a42;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    #books img {
+        width: 65%;
+        max-width: 150px;
+        height: auto;
+        flex: 0 0 auto;
+        object-fit: contain;
+    }
+
+    #workspace.mobile-books-open #books {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+
+    /* PAINEL DE MAPAS E ARQUIVOS */
+
+    #context {
+        right: 0;
+        transform: translateX(100%);
+        background: #241610;
+        padding: 15px;
+    }
+
+    #workspace.mobile-context-open #context {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+
+    /* RODAPE */
+
+    #footer {
+        font-size: 10px;
+        padding: 5px 8px;
+        gap: 8px;
+    }
+
+
+    /* MAPAS AMPLIADOS */
+
+    .map-overlay {
+        padding: 10px;
+    }
+
+    .map-overlay img {
+        max-height: 85dvh;
+    }
+
+}
+
+
+/* ========================================
+   AJUSTES PARA CELULARES
+======================================== */
+
+@media (max-width: 680px) {
+
+    #header h1 {
+        font-size: 19px;
+    }
+
+    .paged-book {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 5px;
+    }
+
+    .paged-content {
+        padding: 10px 15px;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .archive-document {
+        font-size: 14px;
+    }
+
+    .archive-excerpt {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+}

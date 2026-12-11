@@ -1803,3 +1803,163 @@ archiveSearch.addEventListener('input', () => {
     }
 
 });
+/* ========================================
+   NAVEGACAO MOBILE
+======================================== */
+
+const mobileNav = document.getElementById('mobile-nav');
+
+const mobileBooksToggle =
+    document.getElementById('mobile-books-toggle');
+
+const mobileContextToggle =
+    document.getElementById('mobile-context-toggle');
+
+const mobileBackdrop =
+    document.getElementById('mobile-backdrop');
+
+const mobileWorkspace =
+    document.getElementById('workspace');
+
+const mobileMedia =
+    window.matchMedia('(max-width: 900px)');
+
+let activeMobilePanel = null;
+
+
+/* FECHAR PAINEIS */
+
+function closeMobilePanels() {
+
+    activeMobilePanel = null;
+
+    mobileWorkspace.classList.remove(
+        'mobile-books-open',
+        'mobile-context-open'
+    );
+
+    mobileBooksToggle.setAttribute(
+        'aria-expanded',
+        'false'
+    );
+
+    mobileContextToggle.setAttribute(
+        'aria-expanded',
+        'false'
+    );
+
+    mobileBackdrop.hidden = true;
+
+}
+
+
+/* ABRIR PAINEL */
+
+function openMobilePanel(panel) {
+
+    if (!mobileMedia.matches) return;
+
+    if (activeMobilePanel === panel) {
+
+        closeMobilePanels();
+
+        return;
+
+    }
+
+    closeMobilePanels();
+
+    activeMobilePanel = panel;
+
+    mobileWorkspace.classList.add(
+        `mobile-${panel}-open`
+    );
+
+    const button = panel === 'books'
+        ? mobileBooksToggle
+        : mobileContextToggle;
+
+    button.setAttribute(
+        'aria-expanded',
+        'true'
+    );
+
+    mobileBackdrop.hidden = false;
+
+}
+
+
+/* BOTOES DE NAVEGACAO */
+
+mobileBooksToggle.addEventListener('click', () => {
+
+    openMobilePanel('books');
+
+});
+
+mobileContextToggle.addEventListener('click', () => {
+
+    openMobilePanel('context');
+
+});
+
+
+/* FECHAR AO TOCAR FORA */
+
+mobileBackdrop.addEventListener(
+    'click',
+    closeMobilePanels
+);
+
+
+/* FECHAR AO SELECIONAR UM LIVRO */
+
+document.querySelectorAll('#books [data-book]')
+    .forEach(book => {
+
+        book.addEventListener('click', () => {
+
+            if (mobileMedia.matches) {
+
+                closeMobilePanels();
+
+            }
+
+        });
+
+    });
+
+
+/* FECHAR COM ESC */
+
+document.addEventListener('keydown', event => {
+
+    if (
+        event.key === 'Escape' &&
+        activeMobilePanel &&
+        !document.querySelector('.map-overlay')
+    ) {
+
+        closeMobilePanels();
+
+    }
+
+});
+
+
+/* ALTERNANCIA ENTRE DESKTOP E MOBILE */
+
+function syncMobileLayout() {
+
+    closeMobilePanels();
+
+    mobileNav.hidden = !mobileMedia.matches;
+
+}
+
+mobileMedia.addEventListener(
+    'change',
+    syncMobileLayout
+);
+
+syncMobileLayout();
