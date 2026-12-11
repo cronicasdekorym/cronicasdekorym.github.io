@@ -94,8 +94,27 @@ function selectBook(bookId, updateURL = true) {
     reader.style.backgroundImage = 'none';
 
     reader.innerHTML = `
+    <div class="reader-heading">
+        <button id="back-button"
+                title="Voltar à biblioteca"
+                aria-label="Voltar à biblioteca">
+            &#8592;
+        </button>
         <h2>${book.title}</h2>
-    `;
+    </div>
+`;
+
+document.getElementById('back-button')
+    .addEventListener('click', () => {
+        const url = new URL(window.location.href);
+
+        url.searchParams.delete('livro');
+        url.searchParams.delete('capitulo');
+
+        history.pushState({}, '', url);
+        restoreNavigation();
+    });
+    
 }
 
 document.querySelectorAll('#books [data-book]')
